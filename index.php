@@ -227,21 +227,21 @@
         <div class="bottom-dock" aria-label="อุปกรณ์และเครื่องมือสาย">
             <div class="cable-tools" aria-label="เครื่องมือสาย">
                 <h4>สาย</h4>
-                <button type="button" class="device-item cable-type-button" data-cable-type="fiber" aria-pressed="false" onclick="selectCableType('fiber')">
-                    <i class="fa-solid fa-wave-square" style="color: #8b5cf6;"></i> สาย Fiber
+                <button type="button" class="device-item cable-type-button" data-cable-type="fiber" aria-pressed="false" aria-label="สาย Fiber" onclick="selectCableType('fiber')">
+                    <i class="fa-solid fa-wave-square" style="color: #8b5cf6;"></i> Fiber
                 </button>
-                <button type="button" class="device-item cable-type-button" data-cable-type="rj45" aria-pressed="false" onclick="selectCableType('rj45')">
-                    <i class="fa-solid fa-ethernet" style="color: #1f63f7;"></i> สาย RJ45
+                <button type="button" class="device-item cable-type-button" data-cable-type="rj45" aria-pressed="false" aria-label="สาย RJ45" onclick="selectCableType('rj45')">
+                    <i class="fa-solid fa-ethernet" style="color: #1f63f7;"></i> RJ45
                 </button>
-                <label for="cable-routing-mode">ทิศทางเดินสาย</label>
+                <label for="cable-routing-mode" title="ทิศทางเดินสาย">ทิศทาง:</label>
                 <select id="cable-routing-mode" onchange="selectCableRoutingMode(this.value)">
                     <option value="auto">อัตโนมัติ</option>
                     <option value="bottom">เดินสายลงล่าง (อ้อมใต้พื้น)</option>
                 </select>
-                <button id="branch-cable-button" type="button" class="device-item branch-cable-button" aria-pressed="false" onclick="toggleBranchCableMode()">
-                    <i class="fa-solid fa-code-branch"></i> สายแตกแขนง: <span id="branch-cable-status">ปิด</span>
+                <button id="branch-cable-button" type="button" class="device-item branch-cable-button" aria-pressed="false" title="เปิดหรือปิดโหมดสร้างสายแตกแขนง" onclick="toggleBranchCableMode()">
+                    <i class="fa-solid fa-code-branch"></i> แตกแขนง: <span id="branch-cable-status">ปิด</span>
                 </button>
-                <p id="cable-selection-status" class="hint" role="status">เลือกชนิดสายแล้วลากจากอุปกรณ์ต้นทางไปยังปลายทาง; คลิกชนิดสายเดิมเพื่อยกเลิก</p>
+                <p id="cable-selection-status" class="hint" role="status" title="ลากอุปกรณ์เพื่อย้าย หรือเลือกชนิดสายเพื่อเชื่อมต่อ">พร้อมย้าย</p>
             </div>
             <div class="device-list" aria-label="อุปกรณ์เครือข่าย">
                 <h4>อุปกรณ์</h4>
@@ -5627,14 +5627,17 @@
                 button.classList.toggle('active-cable', selected);
                 button.setAttribute('aria-pressed', selected);
             });
-            document.getElementById('cable-selection-status').innerText = selectedCableType
-                ? 'เลือกสาย ' + (selectedCableType === 'fiber' ? 'Fiber' : 'RJ45') +
-                    ' แล้ว; ' +
-                    (selectedCableRoutingMode === 'bottom'
-                        ? 'จะเดินจากด้านล่างอ้อมใต้พื้น; '
-                        : '') +
-                    'ลากจากอุปกรณ์ต้นทางไปยังปลายทาง'
-                : 'ยกเลิกการเลือกสายแล้ว; ลากอุปกรณ์เพื่อย้าย';
+            const status = document.getElementById('cable-selection-status');
+            status.innerText = selectedCableType
+                ? selectedCableRoutingMode === 'bottom'
+                    ? 'ลากสาย ' + (selectedCableType === 'fiber' ? 'Fiber' : 'RJ45') + ' อ้อมใต้พื้น'
+                    : 'ลากเพื่อเชื่อมสาย ' + (selectedCableType === 'fiber' ? 'Fiber' : 'RJ45')
+                : 'พร้อมย้าย';
+            status.title = selectedCableType
+                ? selectedCableRoutingMode === 'bottom'
+                    ? 'สายใหม่จะออกและเข้าด้านล่าง แล้วอ้อมใต้ป้ายอุปกรณ์'
+                    : 'ลากจากอุปกรณ์ต้นทางไปยังปลายทางเพื่อเชื่อมสาย'
+                : 'ลากอุปกรณ์เพื่อย้าย หรือเลือกชนิดสายเพื่อเชื่อมต่อ';
             renderAll();
         }
 
@@ -5644,8 +5647,11 @@
             const status = document.getElementById('cable-selection-status');
             if (selectedCableType) {
                 status.innerText = selectedCableRoutingMode === 'bottom'
-                    ? 'เลือกสายแล้ว; สายใหม่จะออกและเข้าด้านล่าง แล้วอ้อมใต้ป้ายอุปกรณ์'
-                    : 'เลือกสายแล้ว; ทิศทางพอร์ตของสายใหม่จะกำหนดอัตโนมัติ';
+                    ? 'ลากสายอ้อมใต้พื้น'
+                    : 'ลากเพื่อเชื่อมสาย';
+                status.title = selectedCableRoutingMode === 'bottom'
+                    ? 'สายใหม่จะออกและเข้าด้านล่าง แล้วอ้อมใต้ป้ายอุปกรณ์'
+                    : 'ทิศทางพอร์ตของสายใหม่จะกำหนดอัตโนมัติ';
             }
         }
 
@@ -5659,8 +5665,9 @@
                 button.classList.remove('active-cable');
                 button.setAttribute('aria-pressed', 'false');
             });
-            document.getElementById('cable-selection-status').innerText =
-                'ยังไม่ได้เลือกชนิดสาย; ลากอุปกรณ์เพื่อย้าย';
+            const status = document.getElementById('cable-selection-status');
+            status.innerText = 'พร้อมย้าย';
+            status.title = 'ลากอุปกรณ์เพื่อย้าย หรือเลือกชนิดสายเพื่อเชื่อมต่อ';
         }
 
         function isConnectionSide(side) {

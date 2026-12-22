@@ -2071,12 +2071,12 @@ body.show-device-labels .node-title,
 .bottom-dock {
     display: flex;
     flex: 0 0 auto;
-    align-items: center;
-    gap: 14px;
-    min-height: 78px;
-    padding: 8px 12px;
-    overflow-x: auto;
-    overflow-y: hidden;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    min-width: 0;
+    padding: 6px 12px;
+    overflow: visible;
     border-top: 1px solid var(--border);
     background: var(--surface);
 }
@@ -2085,10 +2085,9 @@ body.show-device-labels .node-title,
     display: flex;
     flex: 0 0 auto;
     align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
-    padding-right: 14px;
-    border-right: 1px solid var(--border);
-    white-space: nowrap;
+    min-width: 0;
 }
 
 .bottom-dock .cable-tools h4,
@@ -2096,48 +2095,96 @@ body.show-device-labels .node-title,
     flex: 0 0 auto;
     margin: 0;
     color: var(--text);
-    font-size: 0.82rem;
+    font-size: 0.72rem;
 }
 
 .bottom-dock .cable-tools > label {
     flex: 0 0 auto;
     color: var(--text);
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     font-weight: 600;
 }
 
 .bottom-dock .cable-tools select {
-    width: 184px;
-    max-width: 184px;
-    padding: 7px 8px;
-    font-size: 0.8rem;
+    width: 150px;
+    max-width: 100%;
+    padding: 4px 8px;
+    font-size: 0.78rem;
+}
+
+.bottom-dock .cable-tools .device-item {
+    min-width: 0;
+    min-height: 30px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    white-space: nowrap;
 }
 
 .bottom-dock .cable-tools .hint {
-    flex: 0 0 185px;
-    max-width: 185px;
+    flex: 0 1 auto;
+    max-width: 190px;
     margin: 0;
-    white-space: normal;
-    line-height: 1.35;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 0.7rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .bottom-dock .device-list {
     display: flex;
-    flex: 0 0 auto;
+    flex: 0 1 auto;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+}
+
+.bottom-dock .device-list h4 {
+    align-self: center;
+    min-width: 42px;
+}
+
+.bottom-dock .device-list .device-item {
+    display: flex;
+    flex: 0 0 66px;
+    flex-direction: column;
     align-items: center;
-    gap: 8px;
-    width: max-content;
+    justify-content: center;
+    gap: 2px;
+    min-width: 66px;
+    min-height: 56px;
+    padding: 4px 6px;
+    font-size: 0.68rem;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+}
+
+.bottom-dock .device-list .device-item i,
+.bottom-dock .device-list .device-item-image {
+    display: flex;
+    flex: 0 0 20px;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    object-fit: contain;
+}
+
+.bottom-dock .device-list .device-item i {
+    font-size: 16px;
+}
+
+.bottom-dock .device-list .device-item:hover {
+    transform: translateY(-2px);
 }
 
 .bottom-dock .device-item {
     flex: 0 0 auto;
-    min-height: 40px;
-    padding: 7px 10px;
-    white-space: nowrap;
-}
-
-.bottom-dock .device-item:hover {
-    transform: translateY(-2px);
+    white-space: normal;
 }
 
 .sidebar-title {
@@ -2306,8 +2353,56 @@ body.show-device-labels .node-title,
     }
 
     .bottom-dock {
-        min-height: 74px;
-        padding: 7px 9px;
+        padding: 6px 9px;
+    }
+
+    .bottom-dock .cable-tools {
+        gap: 4px;
+    }
+
+    .bottom-dock .cable-tools h4,
+    .bottom-dock .cable-tools .hint {
+        display: none;
+    }
+
+    .bottom-dock .cable-tools > label {
+        font-size: 0.66rem;
+    }
+
+    .bottom-dock .cable-tools select {
+        width: 130px;
+        padding: 4px 6px;
+    }
+
+    .bottom-dock .cable-tools .device-item {
+        gap: 4px;
+        padding: 4px 8px;
+        font-size: 0.68rem;
+    }
+
+    .bottom-dock .device-list .device-item {
+        flex-basis: 60px;
+        min-width: 60px;
+        min-height: 52px;
+        font-size: 0.64rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .bottom-dock {
+        align-items: flex-start;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    .bottom-dock .cable-tools,
+    .bottom-dock .device-list {
+        width: max-content;
+        flex-wrap: nowrap;
+    }
+
+    .bottom-dock .device-list {
+        flex: 0 0 auto;
     }
 }
 
