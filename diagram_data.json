@@ -1,0 +1,1645 @@
+{
+    "floors": [
+        {
+            "id": "floor_1",
+            "name": "ROOM IT",
+            "nodes": [
+                {
+                    "id": "node_1796713820003",
+                    "type": "Outlet",
+                    "icon": "fa-plug",
+                    "color": "#6366f1",
+                    "x": 125,
+                    "y": 400,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Outlet-1",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/Outlet.png"
+                },
+                {
+                    "id": "node_1796713820131",
+                    "type": "Outlet",
+                    "icon": "fa-plug",
+                    "color": "#6366f1",
+                    "x": 125,
+                    "y": 325,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Outlet-2",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/Outlet.png"
+                },
+                {
+                    "id": "node_1796713830556",
+                    "type": "Outlet",
+                    "icon": "fa-plug",
+                    "color": "#6366f1",
+                    "x": 200,
+                    "y": 325,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Outlet-3",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/Outlet.png"
+                },
+                {
+                    "id": "node_1796713836677",
+                    "type": "Switch Hub",
+                    "icon": "fa-network-wired",
+                    "color": "#3498db",
+                    "x": 250,
+                    "y": 325,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Switch Hub-4",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/network-hup.png"
+                },
+                {
+                    "id": "node_1796713840892",
+                    "type": "Outlet",
+                    "icon": "fa-plug",
+                    "color": "#6366f1",
+                    "x": 250,
+                    "y": 200,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Outlet-5",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/Outlet.png"
+                },
+                {
+                    "id": "node_1796713845332",
+                    "type": "Outlet",
+                    "icon": "fa-plug",
+                    "color": "#6366f1",
+                    "x": 350,
+                    "y": 125,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Outlet-6",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/Outlet.png"
+                },
+                {
+                    "id": "node_1796713845589",
+                    "type": "Outlet",
+                    "icon": "fa-plug",
+                    "color": "#6366f1",
+                    "x": 425,
+                    "y": 125,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Outlet-7",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/Outlet.png"
+                },
+                {
+                    "id": "node_1796713860179",
+                    "type": "Switch Hub",
+                    "icon": "fa-network-wired",
+                    "color": "#3498db",
+                    "x": 275,
+                    "y": 125,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Switch Hub-8",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/network-hup.png"
+                },
+                {
+                    "id": "node_1796713872556",
+                    "type": "Outlet",
+                    "icon": "fa-plug",
+                    "color": "#6366f1",
+                    "x": 325,
+                    "y": 400,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Outlet-9",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/Outlet.png"
+                },
+                {
+                    "id": "node_1796713872709",
+                    "type": "Outlet",
+                    "icon": "fa-plug",
+                    "color": "#6366f1",
+                    "x": 425,
+                    "y": 400,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Outlet-10",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/Outlet.png"
+                },
+                {
+                    "id": "node_1796713872891",
+                    "type": "Outlet",
+                    "icon": "fa-plug",
+                    "color": "#6366f1",
+                    "x": 450,
+                    "y": 300,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Outlet-11",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/Outlet.png"
+                },
+                {
+                    "id": "node_1796713873095",
+                    "type": "Outlet",
+                    "icon": "fa-plug",
+                    "color": "#6366f1",
+                    "x": 450,
+                    "y": 250,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Outlet-12",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/Outlet.png"
+                },
+                {
+                    "id": "node_1796714329039",
+                    "type": "Workstation",
+                    "icon": "fa-desktop",
+                    "color": "#9b59b6",
+                    "x": 150,
+                    "y": 375,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Workstation-13",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/คอม.png"
+                },
+                {
+                    "id": "node_1796714462612",
+                    "type": "Workstation",
+                    "icon": "fa-desktop",
+                    "color": "#9b59b6",
+                    "x": 350,
+                    "y": 375,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Workstation-14",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/คอม.png"
+                },
+                {
+                    "id": "node_1796714462800",
+                    "type": "Workstation",
+                    "icon": "fa-desktop",
+                    "color": "#9b59b6",
+                    "x": 400,
+                    "y": 375,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Workstation-15",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/คอม.png"
+                },
+                {
+                    "id": "node_1796714553140",
+                    "type": "Workstation",
+                    "icon": "fa-desktop",
+                    "color": "#9b59b6",
+                    "x": 200,
+                    "y": 225,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Workstation-16",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/คอม.png"
+                },
+                {
+                    "id": "node_1796714553288",
+                    "type": "Workstation",
+                    "icon": "fa-desktop",
+                    "color": "#9b59b6",
+                    "x": 200,
+                    "y": 275,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Workstation-17",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/คอม.png"
+                },
+                {
+                    "id": "node_1796714553413",
+                    "type": "Workstation",
+                    "icon": "fa-desktop",
+                    "color": "#9b59b6",
+                    "x": 200,
+                    "y": 250,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Workstation-18",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/คอม.png"
+                },
+                {
+                    "id": "node_1796717539538",
+                    "type": "Workstation",
+                    "icon": "fa-desktop",
+                    "color": "#9b59b6",
+                    "x": 400,
+                    "y": 300,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Workstation-19",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/คอม.png"
+                },
+                {
+                    "id": "node_1796717539738",
+                    "type": "Workstation",
+                    "icon": "fa-desktop",
+                    "color": "#9b59b6",
+                    "x": 400,
+                    "y": 225,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Workstation-20",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/คอม.png"
+                },
+                {
+                    "id": "node_1796717539930",
+                    "type": "Workstation",
+                    "icon": "fa-desktop",
+                    "color": "#9b59b6",
+                    "x": 350,
+                    "y": 225,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Workstation-21",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/คอม.png"
+                },
+                {
+                    "id": "node_1796717542169",
+                    "type": "Workstation",
+                    "icon": "fa-desktop",
+                    "color": "#9b59b6",
+                    "x": 300,
+                    "y": 225,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Workstation-22",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/คอม.png"
+                },
+                {
+                    "id": "node_1796717542393",
+                    "type": "Workstation",
+                    "icon": "fa-desktop",
+                    "color": "#9b59b6",
+                    "x": 300,
+                    "y": 300,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Workstation-23",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/คอม.png"
+                },
+                {
+                    "id": "node_1796717542603",
+                    "type": "Workstation",
+                    "icon": "fa-desktop",
+                    "color": "#9b59b6",
+                    "x": 350,
+                    "y": 300,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Workstation-24",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/คอม.png"
+                },
+                {
+                    "id": "node_1796717681007",
+                    "type": "Workstation",
+                    "icon": "fa-desktop",
+                    "color": "#9b59b6",
+                    "x": 200,
+                    "y": 125,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Workstation-25",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/คอม.png"
+                },
+                {
+                    "id": "node_1796717694170",
+                    "type": "Workstation",
+                    "icon": "fa-desktop",
+                    "color": "#9b59b6",
+                    "x": 325,
+                    "y": 125,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Workstation-26",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/คอม.png"
+                },
+                {
+                    "id": "node_1796717695079",
+                    "type": "Workstation",
+                    "icon": "fa-desktop",
+                    "color": "#9b59b6",
+                    "x": 375,
+                    "y": 125,
+                    "width": 25,
+                    "height": 25,
+                    "rotation": 0,
+                    "asset": {
+                        "name": "Workstation-27",
+                        "ip": "192.168.1.x",
+                        "sn": "",
+                        "model": "",
+                        "note": ""
+                    },
+                    "image": "รูปอุปกรณ์\/คอม.png"
+                }
+            ],
+            "connections": [
+                {
+                    "from": "node_1796713860179",
+                    "to": "node_1796713845589",
+                    "type": "rj45",
+                    "fromSide": "top",
+                    "toSide": "top",
+                    "routePoints": [
+                        {
+                            "x": 319.5,
+                            "y": 114
+                        }
+                    ],
+                    "fromPort": "",
+                    "toPort": "",
+                    "vlan": ""
+                },
+                {
+                    "from": "node_1796713820131",
+                    "to": "node_1796714329039",
+                    "type": "rj45",
+                    "fromSide": "bottom",
+                    "toSide": "top",
+                    "fromPort": "",
+                    "toPort": "",
+                    "vlan": "",
+                    "routePoints": [
+                        {
+                            "x": 152,
+                            "y": 361.5
+                        }
+                    ]
+                },
+                {
+                    "from": "node_1796714462612",
+                    "to": "node_1796713872556",
+                    "type": "rj45",
+                    "fromSide": "auto",
+                    "toSide": "left",
+                    "fromPort": "",
+                    "toPort": "",
+                    "vlan": "",
+                    "routePoints": [
+                        {
+                            "x": 345.5,
+                            "y": 388
+                        }
+                    ]
+                },
+                {
+                    "from": "node_1796714462800",
+                    "to": "node_1796713872709",
+                    "type": "rj45",
+                    "fromSide": "right",
+                    "toSide": "right",
+                    "fromPort": "",
+                    "toPort": "",
+                    "vlan": "",
+                    "routePoints": [
+                        {
+                            "x": 468,
+                            "y": 399.5
+                        }
+                    ]
+                },
+                {
+                    "from": "node_1796713836677",
+                    "to": "node_1796714553288",
+                    "type": "rj45",
+                    "fromSide": "top",
+                    "toSide": "right",
+                    "fromPort": "",
+                    "toPort": "",
+                    "vlan": "",
+                    "routePoints": [
+                        {
+                            "x": 262.6666666666667,
+                            "y": 261.66666666666663
+                        }
+                    ]
+                },
+                {
+                    "from": "node_1796714553413",
+                    "to": "node_1796713836677",
+                    "type": "rj45",
+                    "fromSide": "right",
+                    "toSide": "top",
+                    "routePoints": [
+                        {
+                            "x": 262.6666666666667,
+                            "y": 261.66666666666663
+                        }
+                    ],
+                    "fromPort": "",
+                    "toPort": "",
+                    "vlan": ""
+                },
+                {
+                    "from": "node_1796714553140",
+                    "to": "node_1796713836677",
+                    "type": "rj45",
+                    "fromSide": "right",
+                    "toSide": "top",
+                    "fromPort": "",
+                    "toPort": "",
+                    "vlan": "",
+                    "routePoints": [
+                        {
+                            "x": 262.6666666666667,
+                            "y": 261.66666666666663
+                        }
+                    ]
+                },
+                {
+                    "from": "node_1796713830556",
+                    "to": "node_1796713836677",
+                    "type": "rj45",
+                    "fromSide": "auto",
+                    "toSide": "auto"
+                },
+                {
+                    "from": "node_1796717539538",
+                    "to": "node_1796713872891",
+                    "type": "rj45",
+                    "fromSide": "auto",
+                    "toSide": "auto"
+                },
+                {
+                    "from": "node_1796717539738",
+                    "to": "node_1796713873095",
+                    "type": "rj45",
+                    "fromSide": "right",
+                    "toSide": "top",
+                    "fromPort": "",
+                    "toPort": "",
+                    "vlan": "",
+                    "routePoints": [
+                        {
+                            "x": 453.5,
+                            "y": 238
+                        }
+                    ]
+                },
+                {
+                    "from": "node_1796713836677",
+                    "to": "node_1796717542393",
+                    "type": "rj45",
+                    "fromSide": "top",
+                    "toSide": "auto",
+                    "fromPort": "",
+                    "toPort": "",
+                    "vlan": ""
+                },
+                {
+                    "from": "node_1796713836677",
+                    "to": "node_1796717542169",
+                    "type": "rj45",
+                    "fromSide": "auto",
+                    "toSide": "auto",
+                    "routePoints": [
+                        {
+                            "x": 262.6666666666667,
+                            "y": 261.66666666666663
+                        }
+                    ]
+                },
+                {
+                    "from": "node_1796713836677",
+                    "to": "node_1796717542603",
+                    "type": "rj45",
+                    "fromSide": "top",
+                    "toSide": "auto",
+                    "fromPort": "",
+                    "toPort": "",
+                    "vlan": ""
+                },
+                {
+                    "from": "node_1796713836677",
+                    "to": "node_1796717539930",
+                    "type": "rj45",
+                    "fromSide": "top",
+                    "toSide": "auto",
+                    "fromPort": "",
+                    "toPort": "",
+                    "vlan": ""
+                },
+                {
+                    "from": "node_1796717681007",
+                    "to": "node_1796713860179",
+                    "type": "rj45",
+                    "fromSide": "auto",
+                    "toSide": "auto"
+                },
+                {
+                    "from": "node_1796713860179",
+                    "to": "node_1796717694170",
+                    "type": "rj45",
+                    "fromSide": "bottom",
+                    "toSide": "bottom",
+                    "fromPort": "",
+                    "toPort": "",
+                    "routePoints": [
+                        {
+                            "x": 316,
+                            "y": 161
+                        }
+                    ],
+                    "vlan": ""
+                },
+                {
+                    "from": "node_1796713860179",
+                    "to": "node_1796717695079",
+                    "type": "rj45",
+                    "fromSide": "bottom",
+                    "toSide": "bottom",
+                    "fromPort": "",
+                    "toPort": "",
+                    "routePoints": [
+                        {
+                            "x": 316,
+                            "y": 161
+                        }
+                    ],
+                    "vlan": ""
+                }
+            ],
+            "walls": [
+                {
+                    "x1": 250,
+                    "y1": 125,
+                    "x2": 475,
+                    "y2": 125,
+                    "type": "free"
+                },
+                {
+                    "x1": 475,
+                    "y1": 125,
+                    "x2": 475,
+                    "y2": 425,
+                    "type": "free"
+                },
+                {
+                    "x1": 475,
+                    "y1": 425,
+                    "x2": 125,
+                    "y2": 425,
+                    "type": "free"
+                },
+                {
+                    "x1": 125,
+                    "y1": 425,
+                    "x2": 124.5,
+                    "y2": 130.5,
+                    "type": "free"
+                },
+                {
+                    "x1": 124.5,
+                    "y1": 130.5,
+                    "x2": 124.5,
+                    "y2": 130.5,
+                    "type": "free"
+                },
+                {
+                    "x1": 250,
+                    "y1": 200,
+                    "x2": 250,
+                    "y2": 375,
+                    "type": "free"
+                },
+                {
+                    "x1": 250,
+                    "y1": 375,
+                    "x2": 250,
+                    "y2": 375,
+                    "type": "free"
+                },
+                {
+                    "x1": 475,
+                    "y1": 275,
+                    "x2": 250,
+                    "y2": 275,
+                    "type": "free"
+                },
+                {
+                    "x1": 250,
+                    "y1": 275,
+                    "x2": 250,
+                    "y2": 275,
+                    "type": "free"
+                }
+            ],
+            "rooms": [],
+            "annotations": [],
+            "dimensions": [],
+            "canvasWidth": 850,
+            "canvasHeight": 525,
+            "underlay": {
+                "url": "",
+                "dataUrl": "",
+                "name": "",
+                "opacity": 16,
+                "scale": 66,
+                "x": -100,
+                "y": 75,
+                "locked": false
+            },
+            "gridMetersPerCell": 1,
+            "titleBlock": {
+                "enabled": false,
+                "projectName": "",
+                "drawnBy": "",
+                "date": "",
+                "scale": "1:100"
+            }
+        }
+    ],
+    "currentFloorId": "floor_1",
+    "nodes": [
+        {
+            "id": "node_1796713820003",
+            "type": "Outlet",
+            "icon": "fa-plug",
+            "color": "#6366f1",
+            "x": 125,
+            "y": 400,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Outlet-1",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/Outlet.png"
+        },
+        {
+            "id": "node_1796713820131",
+            "type": "Outlet",
+            "icon": "fa-plug",
+            "color": "#6366f1",
+            "x": 125,
+            "y": 325,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Outlet-2",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/Outlet.png"
+        },
+        {
+            "id": "node_1796713830556",
+            "type": "Outlet",
+            "icon": "fa-plug",
+            "color": "#6366f1",
+            "x": 200,
+            "y": 325,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Outlet-3",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/Outlet.png"
+        },
+        {
+            "id": "node_1796713836677",
+            "type": "Switch Hub",
+            "icon": "fa-network-wired",
+            "color": "#3498db",
+            "x": 250,
+            "y": 325,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Switch Hub-4",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/network-hup.png"
+        },
+        {
+            "id": "node_1796713840892",
+            "type": "Outlet",
+            "icon": "fa-plug",
+            "color": "#6366f1",
+            "x": 250,
+            "y": 200,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Outlet-5",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/Outlet.png"
+        },
+        {
+            "id": "node_1796713845332",
+            "type": "Outlet",
+            "icon": "fa-plug",
+            "color": "#6366f1",
+            "x": 350,
+            "y": 125,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Outlet-6",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/Outlet.png"
+        },
+        {
+            "id": "node_1796713845589",
+            "type": "Outlet",
+            "icon": "fa-plug",
+            "color": "#6366f1",
+            "x": 425,
+            "y": 125,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Outlet-7",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/Outlet.png"
+        },
+        {
+            "id": "node_1796713860179",
+            "type": "Switch Hub",
+            "icon": "fa-network-wired",
+            "color": "#3498db",
+            "x": 275,
+            "y": 125,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Switch Hub-8",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/network-hup.png"
+        },
+        {
+            "id": "node_1796713872556",
+            "type": "Outlet",
+            "icon": "fa-plug",
+            "color": "#6366f1",
+            "x": 325,
+            "y": 400,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Outlet-9",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/Outlet.png"
+        },
+        {
+            "id": "node_1796713872709",
+            "type": "Outlet",
+            "icon": "fa-plug",
+            "color": "#6366f1",
+            "x": 425,
+            "y": 400,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Outlet-10",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/Outlet.png"
+        },
+        {
+            "id": "node_1796713872891",
+            "type": "Outlet",
+            "icon": "fa-plug",
+            "color": "#6366f1",
+            "x": 450,
+            "y": 300,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Outlet-11",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/Outlet.png"
+        },
+        {
+            "id": "node_1796713873095",
+            "type": "Outlet",
+            "icon": "fa-plug",
+            "color": "#6366f1",
+            "x": 450,
+            "y": 250,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Outlet-12",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/Outlet.png"
+        },
+        {
+            "id": "node_1796714329039",
+            "type": "Workstation",
+            "icon": "fa-desktop",
+            "color": "#9b59b6",
+            "x": 150,
+            "y": 375,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Workstation-13",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/คอม.png"
+        },
+        {
+            "id": "node_1796714462612",
+            "type": "Workstation",
+            "icon": "fa-desktop",
+            "color": "#9b59b6",
+            "x": 350,
+            "y": 375,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Workstation-14",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/คอม.png"
+        },
+        {
+            "id": "node_1796714462800",
+            "type": "Workstation",
+            "icon": "fa-desktop",
+            "color": "#9b59b6",
+            "x": 400,
+            "y": 375,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Workstation-15",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/คอม.png"
+        },
+        {
+            "id": "node_1796714553140",
+            "type": "Workstation",
+            "icon": "fa-desktop",
+            "color": "#9b59b6",
+            "x": 200,
+            "y": 225,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Workstation-16",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/คอม.png"
+        },
+        {
+            "id": "node_1796714553288",
+            "type": "Workstation",
+            "icon": "fa-desktop",
+            "color": "#9b59b6",
+            "x": 200,
+            "y": 275,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Workstation-17",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/คอม.png"
+        },
+        {
+            "id": "node_1796714553413",
+            "type": "Workstation",
+            "icon": "fa-desktop",
+            "color": "#9b59b6",
+            "x": 200,
+            "y": 250,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Workstation-18",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/คอม.png"
+        },
+        {
+            "id": "node_1796717539538",
+            "type": "Workstation",
+            "icon": "fa-desktop",
+            "color": "#9b59b6",
+            "x": 400,
+            "y": 300,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Workstation-19",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/คอม.png"
+        },
+        {
+            "id": "node_1796717539738",
+            "type": "Workstation",
+            "icon": "fa-desktop",
+            "color": "#9b59b6",
+            "x": 400,
+            "y": 225,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Workstation-20",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/คอม.png"
+        },
+        {
+            "id": "node_1796717539930",
+            "type": "Workstation",
+            "icon": "fa-desktop",
+            "color": "#9b59b6",
+            "x": 350,
+            "y": 225,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Workstation-21",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/คอม.png"
+        },
+        {
+            "id": "node_1796717542169",
+            "type": "Workstation",
+            "icon": "fa-desktop",
+            "color": "#9b59b6",
+            "x": 300,
+            "y": 225,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Workstation-22",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/คอม.png"
+        },
+        {
+            "id": "node_1796717542393",
+            "type": "Workstation",
+            "icon": "fa-desktop",
+            "color": "#9b59b6",
+            "x": 300,
+            "y": 300,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Workstation-23",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/คอม.png"
+        },
+        {
+            "id": "node_1796717542603",
+            "type": "Workstation",
+            "icon": "fa-desktop",
+            "color": "#9b59b6",
+            "x": 350,
+            "y": 300,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Workstation-24",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/คอม.png"
+        },
+        {
+            "id": "node_1796717681007",
+            "type": "Workstation",
+            "icon": "fa-desktop",
+            "color": "#9b59b6",
+            "x": 200,
+            "y": 125,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Workstation-25",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/คอม.png"
+        },
+        {
+            "id": "node_1796717694170",
+            "type": "Workstation",
+            "icon": "fa-desktop",
+            "color": "#9b59b6",
+            "x": 325,
+            "y": 125,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Workstation-26",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/คอม.png"
+        },
+        {
+            "id": "node_1796717695079",
+            "type": "Workstation",
+            "icon": "fa-desktop",
+            "color": "#9b59b6",
+            "x": 375,
+            "y": 125,
+            "width": 25,
+            "height": 25,
+            "rotation": 0,
+            "asset": {
+                "name": "Workstation-27",
+                "ip": "192.168.1.x",
+                "sn": "",
+                "model": "",
+                "note": ""
+            },
+            "image": "รูปอุปกรณ์\/คอม.png"
+        }
+    ],
+    "connections": [
+        {
+            "from": "node_1796713860179",
+            "to": "node_1796713845589",
+            "type": "rj45",
+            "fromSide": "top",
+            "toSide": "top",
+            "routePoints": [
+                {
+                    "x": 319.5,
+                    "y": 114
+                }
+            ],
+            "fromPort": "",
+            "toPort": "",
+            "vlan": ""
+        },
+        {
+            "from": "node_1796713820131",
+            "to": "node_1796714329039",
+            "type": "rj45",
+            "fromSide": "bottom",
+            "toSide": "top",
+            "fromPort": "",
+            "toPort": "",
+            "vlan": "",
+            "routePoints": [
+                {
+                    "x": 152,
+                    "y": 361.5
+                }
+            ]
+        },
+        {
+            "from": "node_1796714462612",
+            "to": "node_1796713872556",
+            "type": "rj45",
+            "fromSide": "auto",
+            "toSide": "left",
+            "fromPort": "",
+            "toPort": "",
+            "vlan": "",
+            "routePoints": [
+                {
+                    "x": 345.5,
+                    "y": 388
+                }
+            ]
+        },
+        {
+            "from": "node_1796714462800",
+            "to": "node_1796713872709",
+            "type": "rj45",
+            "fromSide": "right",
+            "toSide": "right",
+            "fromPort": "",
+            "toPort": "",
+            "vlan": "",
+            "routePoints": [
+                {
+                    "x": 468,
+                    "y": 399.5
+                }
+            ]
+        },
+        {
+            "from": "node_1796713836677",
+            "to": "node_1796714553288",
+            "type": "rj45",
+            "fromSide": "top",
+            "toSide": "right",
+            "fromPort": "",
+            "toPort": "",
+            "vlan": "",
+            "routePoints": [
+                {
+                    "x": 262.6666666666667,
+                    "y": 261.66666666666663
+                }
+            ]
+        },
+        {
+            "from": "node_1796714553413",
+            "to": "node_1796713836677",
+            "type": "rj45",
+            "fromSide": "right",
+            "toSide": "top",
+            "routePoints": [
+                {
+                    "x": 262.6666666666667,
+                    "y": 261.66666666666663
+                }
+            ],
+            "fromPort": "",
+            "toPort": "",
+            "vlan": ""
+        },
+        {
+            "from": "node_1796714553140",
+            "to": "node_1796713836677",
+            "type": "rj45",
+            "fromSide": "right",
+            "toSide": "top",
+            "fromPort": "",
+            "toPort": "",
+            "vlan": "",
+            "routePoints": [
+                {
+                    "x": 262.6666666666667,
+                    "y": 261.66666666666663
+                }
+            ]
+        },
+        {
+            "from": "node_1796713830556",
+            "to": "node_1796713836677",
+            "type": "rj45",
+            "fromSide": "auto",
+            "toSide": "auto"
+        },
+        {
+            "from": "node_1796717539538",
+            "to": "node_1796713872891",
+            "type": "rj45",
+            "fromSide": "auto",
+            "toSide": "auto"
+        },
+        {
+            "from": "node_1796717539738",
+            "to": "node_1796713873095",
+            "type": "rj45",
+            "fromSide": "right",
+            "toSide": "top",
+            "fromPort": "",
+            "toPort": "",
+            "vlan": "",
+            "routePoints": [
+                {
+                    "x": 453.5,
+                    "y": 238
+                }
+            ]
+        },
+        {
+            "from": "node_1796713836677",
+            "to": "node_1796717542393",
+            "type": "rj45",
+            "fromSide": "top",
+            "toSide": "auto",
+            "fromPort": "",
+            "toPort": "",
+            "vlan": ""
+        },
+        {
+            "from": "node_1796713836677",
+            "to": "node_1796717542169",
+            "type": "rj45",
+            "fromSide": "auto",
+            "toSide": "auto",
+            "routePoints": [
+                {
+                    "x": 262.6666666666667,
+                    "y": 261.66666666666663
+                }
+            ]
+        },
+        {
+            "from": "node_1796713836677",
+            "to": "node_1796717542603",
+            "type": "rj45",
+            "fromSide": "top",
+            "toSide": "auto",
+            "fromPort": "",
+            "toPort": "",
+            "vlan": ""
+        },
+        {
+            "from": "node_1796713836677",
+            "to": "node_1796717539930",
+            "type": "rj45",
+            "fromSide": "top",
+            "toSide": "auto",
+            "fromPort": "",
+            "toPort": "",
+            "vlan": ""
+        },
+        {
+            "from": "node_1796717681007",
+            "to": "node_1796713860179",
+            "type": "rj45",
+            "fromSide": "auto",
+            "toSide": "auto"
+        },
+        {
+            "from": "node_1796713860179",
+            "to": "node_1796717694170",
+            "type": "rj45",
+            "fromSide": "bottom",
+            "toSide": "bottom",
+            "fromPort": "",
+            "toPort": "",
+            "routePoints": [
+                {
+                    "x": 316,
+                    "y": 161
+                }
+            ],
+            "vlan": ""
+        },
+        {
+            "from": "node_1796713860179",
+            "to": "node_1796717695079",
+            "type": "rj45",
+            "fromSide": "bottom",
+            "toSide": "bottom",
+            "fromPort": "",
+            "toPort": "",
+            "routePoints": [
+                {
+                    "x": 316,
+                    "y": 161
+                }
+            ],
+            "vlan": ""
+        }
+    ],
+    "walls": [
+        {
+            "x1": 250,
+            "y1": 125,
+            "x2": 475,
+            "y2": 125,
+            "type": "free"
+        },
+        {
+            "x1": 475,
+            "y1": 125,
+            "x2": 475,
+            "y2": 425,
+            "type": "free"
+        },
+        {
+            "x1": 475,
+            "y1": 425,
+            "x2": 125,
+            "y2": 425,
+            "type": "free"
+        },
+        {
+            "x1": 125,
+            "y1": 425,
+            "x2": 124.5,
+            "y2": 130.5,
+            "type": "free"
+        },
+        {
+            "x1": 124.5,
+            "y1": 130.5,
+            "x2": 124.5,
+            "y2": 130.5,
+            "type": "free"
+        },
+        {
+            "x1": 250,
+            "y1": 200,
+            "x2": 250,
+            "y2": 375,
+            "type": "free"
+        },
+        {
+            "x1": 250,
+            "y1": 375,
+            "x2": 250,
+            "y2": 375,
+            "type": "free"
+        },
+        {
+            "x1": 475,
+            "y1": 275,
+            "x2": 250,
+            "y2": 275,
+            "type": "free"
+        },
+        {
+            "x1": 250,
+            "y1": 275,
+            "x2": 250,
+            "y2": 275,
+            "type": "free"
+        }
+    ],
+    "rooms": []
+}
