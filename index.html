@@ -17,9 +17,6 @@
             NetAsset Diagram Editor
         </div>
         <div class="actions">
-            <button id="sidebar-toggle" class="icon-button" type="button" onclick="toggleSidebar()" aria-label="ยุบหรือขยายแถบเครื่องมือ" title="ยุบ/ขยายแถบเครื่องมือ">
-                <i class="fa-solid fa-bars"></i>
-            </button>
             <button id="theme-toggle" class="icon-button" type="button" onclick="toggleTheme()" aria-label="สลับโหมดสว่างและมืด" title="สลับโหมดสว่าง/มืด">
                 <i id="theme-toggle-icon" class="fa-solid fa-moon"></i>
             </button>
@@ -35,17 +32,34 @@
             <button id="device-label-toggle" class="btn btn-secondary" type="button" onclick="toggleDeviceLabels()" aria-pressed="false" title="แสดงชื่ออุปกรณ์ทั้งหมด">
                 <i class="fa-solid fa-tags" aria-hidden="true"></i> <span>แสดงชื่อ</span>
             </button>
-            <button class="btn btn-secondary" type="button" onclick="exportAssetsCsv()" title="ส่งออกรายการอุปกรณ์และสายเป็น CSV">
-                <i class="fa-solid fa-file-csv"></i> CSV
+            <button class="btn btn-secondary" type="button" onclick="openHelpModal('instructions')" title="วิธีใช้งาน (F1)">
+                <i class="fa-regular fa-circle-question" aria-hidden="true"></i> วิธีใช้งาน (F1)
             </button>
-            <button class="btn btn-primary" onclick="saveDiagram()">
+            <button class="btn btn-secondary" type="button" onclick="openHelpModal('cable-legend')" title="คำอธิบายสีสาย (F2)">
+                <i class="fa-solid fa-palette" aria-hidden="true"></i> คำอธิบายสีสาย (F2)
+            </button>
+            <details id="export-dropdown" class="export-dropdown">
+                <summary class="btn btn-secondary" aria-haspopup="menu" aria-expanded="false">
+                    <i class="fa-solid fa-download" aria-hidden="true"></i> Export
+                    <i class="fa-solid fa-chevron-down export-chevron" aria-hidden="true"></i>
+                </summary>
+                <div class="export-menu" role="menu" aria-label="ตัวเลือกส่งออก">
+                    <button type="button" role="menuitem" onclick="closeExportMenu(); exportAssetsCsv()">
+                        <i class="fa-solid fa-file-csv" aria-hidden="true"></i> ส่งออก CSV
+                    </button>
+                    <button type="button" role="menuitem" onclick="closeExportMenu(); exportDiagramPng()">
+                        <i class="fa-solid fa-image" aria-hidden="true"></i> ส่งออก PNG
+                    </button>
+                    <button type="button" role="menuitem" onclick="closeExportMenu(); printDiagram()">
+                        <i class="fa-solid fa-print" aria-hidden="true"></i> พิมพ์ / PDF
+                    </button>
+                </div>
+            </details>
+            <button class="btn btn-primary" type="button" onclick="saveDiagram()">
                 <i class="fa-solid fa-floppy-disk"></i> บันทึกแผนผัง
             </button>
-            <button class="btn btn-secondary" type="button" onclick="exportDiagramPng()" title="ดาวน์โหลดแผนผังชั้นปัจจุบันเป็น PNG">
-                <i class="fa-solid fa-image"></i> PNG
-            </button>
-            <button class="btn btn-secondary" type="button" onclick="printDiagram()" title="พิมพ์หรือบันทึกแผนผังชั้นปัจจุบันเป็น PDF">
-                <i class="fa-solid fa-print"></i> พิมพ์ / PDF
+            <button class="btn btn-secondary" type="button" onclick="document.getElementById('underlay-upload').click()" title="นำเข้าแบบแปลนอาคาร">
+                <i class="fa-solid fa-file-import" aria-hidden="true"></i> Import
             </button>
             <button class="btn btn-danger" onclick="clearCanvas()">
                 <i class="fa-solid fa-trash"></i> ล้างหน้าจอ
@@ -54,13 +68,15 @@
     </header>
 
     <div class="main-container">
-        <!-- แถบเครื่องมือด้านซ้าย (คลังอุปกรณ์) -->
+        <!-- แถบเครื่องมือด้านซ้าย -->
         <aside class="sidebar">
             <h3 class="sidebar-title">
-                อุปกรณ์ Network
-                <i class="fa-regular fa-circle-question" title="คลิกที่อุปกรณ์เพื่อเพิ่มลงในแผนผัง" aria-label="วิธีใช้งาน"></i>
+                <button id="sidebar-toggle" class="icon-button" type="button" onclick="toggleSidebar()" aria-label="ยุบหรือขยายแถบเครื่องมือ" title="ยุบ/ขยายแถบเครื่องมือ" aria-expanded="true">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
+                <span class="sidebar-title-text">เครื่องมือแผนผัง</span>
             </h3>
-            <p class="hint sidebar-hint">คลิกเพื่อเพิ่มลงในผัง</p>
+            <p class="hint sidebar-hint">ตั้งค่าแบบแปลนและหน้ากระดาษ</p>
             <div class="drawing-tools">
                 <h4>เครื่องมือวาดแปลน</h4>
                 <button id="btn-room-mode" class="btn btn-secondary drawing-mode-button" onclick="toggleRoomMode()">
@@ -136,6 +152,7 @@
                     <input id="grid-meters-input" type="number" min="0.1" step="0.1" value="1" onchange="updateGridScale(this.value)" title="เมตรต่อ 25px หนึ่งช่องกริด">
                     <span class="input-unit">ม./ช่องกริด</span>
                 </div>
+                <p class="hint grid-scale-hint">ใช้คำนวณระยะเมตรของเส้นบอกขนาดและความยาวสาย</p>
             </div>
             <div class="blueprint-tools">
                 <h4>แบบแปลนอาคาร</h4>
@@ -164,91 +181,9 @@
                     <input id="title-scale" type="text" placeholder="1:100" onchange="updateTitleBlockField('scale', this.value)">
                 </div>
             </div>
-            <div class="cable-tools">
-                <h4>เลือกชนิดสาย</h4>
-                <button type="button" class="device-item cable-type-button" data-cable-type="fiber" aria-pressed="false" onclick="selectCableType('fiber')">
-                    <i class="fa-solid fa-wave-square" style="color: #8b5cf6;"></i> สาย Fiber
-                </button>
-                <button type="button" class="device-item cable-type-button" data-cable-type="rj45" aria-pressed="false" onclick="selectCableType('rj45')">
-                    <i class="fa-solid fa-ethernet" style="color: #1f63f7;"></i> สาย RJ45
-                </button>
-                <label for="cable-routing-mode">ทิศทางเดินสาย</label>
-                <select id="cable-routing-mode" onchange="selectCableRoutingMode(this.value)">
-                    <option value="auto">อัตโนมัติ</option>
-                    <option value="bottom">เดินสายลงล่าง (อ้อมใต้พื้น)</option>
-                </select>
-                <button id="branch-cable-button" type="button" class="device-item branch-cable-button" aria-pressed="false" onclick="toggleBranchCableMode()">
-                    <i class="fa-solid fa-code-branch"></i> สายแตกแขนง: <span id="branch-cable-status">ปิด</span>
-                </button>
-                <p id="cable-selection-status" class="hint">เลือกชนิดสายแล้วลากจากอุปกรณ์ต้นทางไปยังปลายทาง; คลิกชนิดสายเดิมเพื่อยกเลิก</p>
-                <p class="hint">เปิดสายแตกแขนง แล้วลากจากสวิตช์ไปหลายอุปกรณ์ หรือจากหลายอุปกรณ์เข้าหาสวิตช์ตัวเดียว</p>
-                <div class="cable-legend" aria-label="คำอธิบายสีสาย">
-                    <strong>UTP (RJ45)</strong>
-                    <div class="cable-legend-item"><span class="cable-legend-swatch cable-color-client-switch"></span>น้ำเงิน: Computer / Client → Switch</div>
-                    <div class="cable-legend-item"><span class="cable-legend-swatch cable-color-uplink"></span>เหลือง: Switch → Switch (Uplink)</div>
-                    <div class="cable-legend-item"><span class="cable-legend-swatch cable-color-management"></span>แดง: Switch Management</div>
-                    <div class="cable-legend-item"><span class="cable-legend-swatch cable-color-layer3"></span>ส้ม: Switch → Layer 3 Switch</div>
-                    <div class="cable-legend-item"><span class="cable-legend-swatch cable-color-outlet"></span>ฟ้าอ่อน: Outlet → Switch / Client</div>
-                    <div class="cable-legend-item"><span class="cable-legend-swatch cable-color-server"></span>เขียว: Server → Switch</div>
-                    <div class="cable-legend-item"><span class="cable-legend-swatch cable-color-firewall"></span>ชมพู: Firewall → Switch / Layer 3</div>
-                    <div class="cable-legend-item"><span class="cable-legend-swatch cable-color-converter"></span>น้ำตาลเทา: Media Converter / Switch PoS → Switch</div>
-                    <strong>Fiber Optic</strong>
-                    <div class="cable-legend-item"><span class="cable-legend-swatch cable-color-fiber"></span>ม่วง: Switch → Switch (Fiber Uplink)</div>
-                </div>
-            </div>
-            <div class="device-list">
-                <h4>อุปกรณ์เครือข่าย</h4>
-                <button class="device-item" onclick="addNode('Server Rack', 'fa-server', '#475569')">
-                    <i class="fa-solid fa-server" style="color: #475569;"></i> ตู้ Rack
-                </button>
-                <button class="device-item" onclick="addNode('Outlet', 'fa-plug', '#6366f1')">
-                    <img class="device-item-image" src="รูปอุปกรณ์/Outlet.png" alt=""> Outlet
-                </button>
-                <button class="device-item" onclick="addNode('Switch Hub', 'fa-network-wired', '#3498db')">
-                    <img class="device-item-image" src="รูปอุปกรณ์/network-hup.png" alt=""> Switch Hub
-                </button>
-                <button class="device-item" onclick="addNode('Switch Manage', 'fa-sliders', '#0ea5e9')">
-                    <img class="device-item-image" src="รูปอุปกรณ์/Switch manage.png" alt=""> Switch Manage
-                </button>
-                <button class="device-item" onclick="addNode('Switch Layer3', 'fa-diagram-project', '#2563eb')">
-                    <img class="device-item-image" src="รูปอุปกรณ์/อุปกรณ์ Switch Layer3.png" alt=""> Switch Layer3
-                </button>
-                <button class="device-item" onclick="addNode('Switch PoS', 'fa-ethernet', '#14b8a6')">
-                    <img class="device-item-image" src="รูปอุปกรณ์/switch PoS.png" alt=""> Switch PoS
-                </button>
-                <button class="device-item" onclick="addNode('Media Converter', 'fa-right-left', '#64748b')">
-                    <img class="device-item-image" src="รูปอุปกรณ์/Media-Converter.png" alt=""> Media Converter
-                </button>
-                <button class="device-item" onclick="addNode('Firewall', 'fa-shield-halved', '#e67e22')">
-                    <i class="fa-solid fa-shield-halved" style="color: #e67e22;"></i> Firewall
-                </button>
-                <button class="device-item" onclick="addNode('Server', 'fa-database', '#2ecc71')">
-                    <i class="fa-solid fa-database" style="color: #2ecc71;"></i> Server
-                </button>
-                <button class="device-item" onclick="addNode('Workstation', 'fa-desktop', '#9b59b6')">
-                    <img class="device-item-image" src="รูปอุปกรณ์/คอม.png" alt=""> PC / Client
-                </button>
-                <button class="device-item" onclick="addNode('Notebook', 'fa-laptop', '#0ea5e9')">
-                    <img class="device-item-image" src="รูปอุปกรณ์/noetbook.png" alt=""> Notebook
-                </button>
-            </div>
-
-            <div class="instructions">
-                <details>
-                    <summary><i class="fa-regular fa-circle-question"></i> วิธีใช้งาน <span>?</span></summary>
-                    <ul>
-                        <li><strong>อุปกรณ์:</strong> คลิกเพิ่ม · ลากย้าย · ดับเบิลคลิกแก้ไขข้อมูล</li>
-                        <li><strong>สาย:</strong> เลือกชนิดสาย แล้วลากระหว่างอุปกรณ์ · คลิกเส้นเพื่อแก้พอร์ต/VLAN</li>
-                        <li><strong>ห้อง:</strong> เปิดโหมดสร้างห้อง · ลากพื้นที่เพื่อย้าย · ลากมุมเพื่อปรับขนาด</li>
-                        <li><strong>ข้อความ:</strong> คลิกชื่อห้องหรือ Label เพื่อเลือก แล้วปรับขนาดอักษรจากแถบด้านบนของผัง</li>
-                        <li><strong>ผนัง:</strong> คลิกเส้นเพื่อเลือก แล้วลากจุดปลายเพื่อปรับความยาว/ทิศทาง · กด Shift เพื่อล็อกแนว · จุดสีเขียวแสดงตำแหน่งที่ดูดติด</li>
-                        <li><strong>ประตู:</strong> คลิกใกล้ผนังเพื่อวางประตูอัตโนมัติ · ปรับมุม 0–360° · กด R พลิกวงสวิง หรือ Shift+R สลับบานพับ</li>
-                        <li><strong>สาย:</strong> Shift + คลิกเพื่อเพิ่มจุดหัก · คลิกขวาเพื่อลบจุด · ดับเบิลคลิกเพื่อจัดเส้นอัตโนมัติ</li>
-                    </ul>
-                </details>
-            </div>
         </aside>
 
+        <div class="workspace-column">
         <!-- พื้นที่วาดแผนผัง -->
         <main class="canvas-area" id="canvas-area">
             <div class="zoom-controls" id="zoom-controls" aria-label="ซูมแผนผัง">
@@ -289,9 +224,100 @@
                 </div>
             </div>
         </main>
+        <div class="bottom-dock" aria-label="อุปกรณ์และเครื่องมือสาย">
+            <div class="cable-tools" aria-label="เครื่องมือสาย">
+                <h4>สาย</h4>
+                <button type="button" class="device-item cable-type-button" data-cable-type="fiber" aria-pressed="false" onclick="selectCableType('fiber')">
+                    <i class="fa-solid fa-wave-square" style="color: #8b5cf6;"></i> สาย Fiber
+                </button>
+                <button type="button" class="device-item cable-type-button" data-cable-type="rj45" aria-pressed="false" onclick="selectCableType('rj45')">
+                    <i class="fa-solid fa-ethernet" style="color: #1f63f7;"></i> สาย RJ45
+                </button>
+                <label for="cable-routing-mode">ทิศทางเดินสาย</label>
+                <select id="cable-routing-mode" onchange="selectCableRoutingMode(this.value)">
+                    <option value="auto">อัตโนมัติ</option>
+                    <option value="bottom">เดินสายลงล่าง (อ้อมใต้พื้น)</option>
+                </select>
+                <button id="branch-cable-button" type="button" class="device-item branch-cable-button" aria-pressed="false" onclick="toggleBranchCableMode()">
+                    <i class="fa-solid fa-code-branch"></i> สายแตกแขนง: <span id="branch-cable-status">ปิด</span>
+                </button>
+                <p id="cable-selection-status" class="hint" role="status">เลือกชนิดสายแล้วลากจากอุปกรณ์ต้นทางไปยังปลายทาง; คลิกชนิดสายเดิมเพื่อยกเลิก</p>
+            </div>
+            <div class="device-list" aria-label="อุปกรณ์เครือข่าย">
+                <h4>อุปกรณ์</h4>
+                <button class="device-item" onclick="addNode('Server Rack', 'fa-server', '#475569')">
+                    <i class="fa-solid fa-server" style="color: #475569;"></i> ตู้ Rack
+                </button>
+                <button class="device-item" onclick="addNode('Outlet', 'fa-plug', '#6366f1')">
+                    <img class="device-item-image" src="รูปอุปกรณ์/Outlet.png" alt=""> Outlet
+                </button>
+                <button class="device-item" onclick="addNode('Switch Hub', 'fa-network-wired', '#3498db')">
+                    <img class="device-item-image" src="รูปอุปกรณ์/network-hup.png" alt=""> Switch Hub
+                </button>
+                <button class="device-item" onclick="addNode('Switch Manage', 'fa-sliders', '#0ea5e9')">
+                    <img class="device-item-image" src="รูปอุปกรณ์/Switch manage.png" alt=""> Switch Manage
+                </button>
+                <button class="device-item" onclick="addNode('Switch Layer3', 'fa-diagram-project', '#2563eb')">
+                    <img class="device-item-image" src="รูปอุปกรณ์/อุปกรณ์ Switch Layer3.png" alt=""> Switch Layer3
+                </button>
+                <button class="device-item" onclick="addNode('Switch PoS', 'fa-ethernet', '#14b8a6')">
+                    <img class="device-item-image" src="รูปอุปกรณ์/switch PoS.png" alt=""> Switch PoS
+                </button>
+                <button class="device-item" onclick="addNode('Media Converter', 'fa-right-left', '#64748b')">
+                    <img class="device-item-image" src="รูปอุปกรณ์/Media-Converter.png" alt=""> Media Converter
+                </button>
+                <button class="device-item" onclick="addNode('Firewall', 'fa-shield-halved', '#e67e22')">
+                    <i class="fa-solid fa-shield-halved" style="color: #e67e22;"></i> Firewall
+                </button>
+                <button class="device-item" onclick="addNode('Server', 'fa-database', '#2ecc71')">
+                    <i class="fa-solid fa-database" style="color: #2ecc71;"></i> Server
+                </button>
+                <button class="device-item" onclick="addNode('Workstation', 'fa-desktop', '#9b59b6')">
+                    <img class="device-item-image" src="รูปอุปกรณ์/คอม.png" alt=""> PC / Client
+                </button>
+                <button class="device-item" onclick="addNode('Notebook', 'fa-laptop', '#0ea5e9')">
+                    <img class="device-item-image" src="รูปอุปกรณ์/noetbook.png" alt=""> Notebook
+                </button>
+            </div>
+        </div>
+        </div>
     </div>
 
     <div id="print-preview" aria-hidden="true"></div>
+    <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+
+    <div id="help-modal" class="modal help-modal" role="dialog" aria-modal="true" aria-labelledby="help-modal-title" onclick="handleHelpModalBackdrop(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button id="help-modal-close" class="close-btn" type="button" onclick="closeHelpModal()" aria-label="ปิดหน้าต่าง">&times;</button>
+            <h2 id="help-modal-title"></h2>
+            <section id="help-instructions-content" class="instructions" hidden>
+                <ul>
+                    <li><strong>อุปกรณ์:</strong> คลิกเพิ่ม · ลากย้าย · ดับเบิลคลิกแก้ไขข้อมูลและขนาด</li>
+                    <li><strong>สาย:</strong> เลือกชนิดสาย แล้วลากระหว่างอุปกรณ์ · คลิกเส้นเพื่อแก้พอร์ต/VLAN</li>
+                    <li><strong>สายแตกแขนง:</strong> เปิดสายแตกแขนง แล้วลากจากสวิตช์ไปหลายอุปกรณ์ หรือจากหลายอุปกรณ์เข้าหาสวิตช์ตัวเดียว</li>
+                    <li><strong>ห้อง:</strong> เปิดโหมดสร้างห้อง · ลากพื้นที่เพื่อย้าย · ลากมุมเพื่อปรับขนาด</li>
+                    <li><strong>ข้อความ:</strong> คลิกชื่อห้องหรือ Label เพื่อเลือก แล้วปรับขนาดอักษรจากแถบด้านบนของผัง</li>
+                    <li><strong>ผนัง:</strong> คลิกเส้นเพื่อเลือก แล้วลากจุดปลายเพื่อปรับความยาว/ทิศทาง · กด Shift เพื่อล็อกแนว · จุดสีเขียวแสดงตำแหน่งที่ดูดติด</li>
+                    <li><strong>ประตู:</strong> คลิกใกล้ผนังเพื่อวางประตูอัตโนมัติ · ปรับมุม 0–360° · กด R พลิกวงสวิง หรือ Shift+R สลับบานพับ</li>
+                    <li><strong>ปรับสาย:</strong> Shift + คลิกเพื่อเพิ่มจุดหัก · คลิกขวาเพื่อลบจุด · ดับเบิลคลิกเพื่อจัดเส้นอัตโนมัติ</li>
+                    <li><strong>คีย์ลัด:</strong> F1 วิธีใช้งาน · F2 คำอธิบายสีสาย · Esc ปิดหน้าต่างนี้</li>
+                </ul>
+            </section>
+            <section id="help-cable-legend-content" class="cable-legend" aria-label="คำอธิบายสีสาย" hidden>
+                <strong>UTP (RJ45)</strong>
+                <div class="cable-legend-item"><span class="cable-legend-swatch cable-color-client-switch"></span>น้ำเงิน: Computer / Client → Switch</div>
+                <div class="cable-legend-item"><span class="cable-legend-swatch cable-color-uplink"></span>เหลือง: Switch → Switch (Uplink)</div>
+                <div class="cable-legend-item"><span class="cable-legend-swatch cable-color-management"></span>แดง: Switch Management</div>
+                <div class="cable-legend-item"><span class="cable-legend-swatch cable-color-layer3"></span>ส้ม: Switch → Layer 3 Switch</div>
+                <div class="cable-legend-item"><span class="cable-legend-swatch cable-color-outlet"></span>ฟ้าอ่อน: Outlet → Switch / Client</div>
+                <div class="cable-legend-item"><span class="cable-legend-swatch cable-color-server"></span>เขียว: Server → Switch</div>
+                <div class="cable-legend-item"><span class="cable-legend-swatch cable-color-firewall"></span>ชมพู: Firewall → Switch / Layer 3</div>
+                <div class="cable-legend-item"><span class="cable-legend-swatch cable-color-converter"></span>น้ำตาลเทา: Media Converter / Switch PoS → Switch</div>
+                <strong>Fiber Optic</strong>
+                <div class="cable-legend-item"><span class="cable-legend-swatch cable-color-fiber"></span>ม่วง: Switch → Switch (Fiber Uplink)</div>
+            </section>
+        </div>
+    </div>
 
     <!-- หน้าต่าง Modal สำหรับแก้ไขข้อมูล IT Asset -->
     <div id="asset-modal" class="modal">
@@ -309,6 +335,12 @@
                 <div class="form-group">
                     <label>ประเภทอุปกรณ์:</label>
                     <input type="text" id="asset-type" readonly>
+                </div>
+
+                <div id="node-scale-controls" class="form-group node-scale-controls" hidden>
+                    <label for="node-scale-input">ขนาดอุปกรณ์ <span id="node-scale-value">100% (25 × 25 px)</span></label>
+                    <input id="node-scale-input" type="range" min="0.5" max="4" step="0.25" value="1" oninput="setSelectedNodeScale(this.value)">
+                    <p class="hint">จุดเชื่อมต่อสายและพื้นที่ชนจะปรับตามขนาดอุปกรณ์อัตโนมัติ</p>
                 </div>
                 
                 <div class="form-group">
@@ -480,6 +512,8 @@
         let historyTimer = null;
         let isRestoringHistory = false;
         let hasUnsavedChanges = false;
+        let appToastTimer = null;
+        let helpModalReturnFocus = null;
         let unsavedChangeRevision = 0;
         let savedDiagramSnapshot = null;
         let pendingConnection = null;
@@ -542,18 +576,16 @@
 
         function renderAlignmentGuides(node) {
             alignmentGuides = { x: null, y: null };
-            const width = node.width || 120;
-            const height = node.height || 80;
-            const centerX = node.x + width / 2;
-            const centerY = node.y + height / 2;
+            const dimensions = getNodeDimensions(node);
+            const centerX = node.x + dimensions.width / 2;
+            const centerY = node.y + dimensions.height / 2;
             const threshold = 7 / zoomLevel;
 
             nodes.forEach(other => {
                 if (other.id === node.id) return;
-                const otherWidth = other.width || 120;
-                const otherHeight = other.height || 80;
-                const otherCenterX = other.x + otherWidth / 2;
-                const otherCenterY = other.y + otherHeight / 2;
+                const otherDimensions = getNodeDimensions(other);
+                const otherCenterX = other.x + otherDimensions.width / 2;
+                const otherCenterY = other.y + otherDimensions.height / 2;
                 if (alignmentGuides.x === null &&
                     Math.abs(centerX - otherCenterX) <= threshold) {
                     alignmentGuides.x = otherCenterX;
@@ -699,6 +731,59 @@
             document.body.classList.toggle('sidebar-collapsed');
             const collapsed = document.body.classList.contains('sidebar-collapsed');
             localStorage.setItem('netasset-sidebar', collapsed ? 'collapsed' : 'expanded');
+            document.getElementById('sidebar-toggle').setAttribute(
+                'aria-expanded',
+                String(!collapsed)
+            );
+        }
+
+        function closeExportMenu() {
+            const dropdown = document.getElementById('export-dropdown');
+            if (!dropdown) return;
+            dropdown.open = false;
+            dropdown.querySelector('summary').setAttribute('aria-expanded', 'false');
+        }
+
+        function openHelpModal(section) {
+            const isCableLegend = section === 'cable-legend';
+            const modal = document.getElementById('help-modal');
+            document.getElementById('help-modal-title').textContent = isCableLegend
+                ? 'คำอธิบายสีสาย'
+                : 'วิธีใช้งาน';
+            document.getElementById('help-instructions-content').hidden = isCableLegend;
+            document.getElementById('help-cable-legend-content').hidden = !isCableLegend;
+            if (modal.style.display !== 'flex') {
+                helpModalReturnFocus = document.activeElement instanceof HTMLElement
+                    ? document.activeElement
+                    : null;
+            }
+            modal.style.display = 'flex';
+            document.getElementById('help-modal-close').focus();
+        }
+
+        function closeHelpModal() {
+            const modal = document.getElementById('help-modal');
+            if (modal.style.display === 'none') return;
+            modal.style.display = 'none';
+            if (helpModalReturnFocus && document.contains(helpModalReturnFocus)) {
+                helpModalReturnFocus.focus();
+            }
+            helpModalReturnFocus = null;
+        }
+
+        function handleHelpModalBackdrop(event) {
+            if (event.target === event.currentTarget) closeHelpModal();
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('app-toast');
+            toast.textContent = message;
+            toast.classList.add('visible');
+            if (appToastTimer) clearTimeout(appToastTimer);
+            appToastTimer = setTimeout(() => {
+                toast.classList.remove('visible');
+                appToastTimer = null;
+            }, 2400);
         }
 
         function initializeInterface() {
@@ -708,7 +793,22 @@
             if (localStorage.getItem('netasset-sidebar') === 'collapsed') {
                 document.body.classList.add('sidebar-collapsed');
             }
+            document.getElementById('sidebar-toggle').setAttribute(
+                'aria-expanded',
+                String(!document.body.classList.contains('sidebar-collapsed'))
+            );
         }
+
+        document.addEventListener('click', event => {
+            const dropdown = document.getElementById('export-dropdown');
+            if (dropdown && !dropdown.contains(event.target)) closeExportMenu();
+        });
+        document.getElementById('export-dropdown').addEventListener('toggle', event => {
+            event.currentTarget.querySelector('summary').setAttribute(
+                'aria-expanded',
+                String(event.currentTarget.open)
+            );
+        });
 
         // โหลดข้อมูลเมื่อเปิดหน้าเว็บ
         window.onload = () => {
@@ -744,6 +844,7 @@
                 y: position.y,
                 width: NODE_WIDTH,
                 height: NODE_HEIGHT,
+                scale: 1,
                 rotation: 0,
                 asset: {
                     name: type + '-' + (nodes.length + 1),
@@ -1018,14 +1119,15 @@
                 if (selectedCableType) el.classList.add('cable-connect-enabled');
                 if (isRoomMode) el.classList.add('room-mode-enabled');
                 if (isRoomEraseMode) el.classList.add('room-erase-mode-enabled');
+                const nodeDimensions = getNodeDimensions(node);
                 el.style.left = isDoorNode
                     ? (node.x + ((node.width || 120) - 90) / 2) + 'px'
-                    : (node.x + ((node.width || 120) - NODE_WIDTH) / 2) + 'px';
+                    : node.x + 'px';
                 el.style.top = isDoorNode
                     ? (node.y + ((node.height || 80) - 90) / 2) + 'px'
-                    : (node.y + ((node.height || 80) - NODE_HEIGHT) / 2) + 'px';
-                el.style.width = isDoorNode ? '90px' : NODE_WIDTH + 'px';
-                el.style.height = isDoorNode ? '90px' : NODE_HEIGHT + 'px';
+                    : node.y + 'px';
+                el.style.width = isDoorNode ? '90px' : nodeDimensions.width + 'px';
+                el.style.height = isDoorNode ? '90px' : nodeDimensions.height + 'px';
                 el.dataset.id = node.id;
                 el.tabIndex = 0;
 
@@ -1039,11 +1141,23 @@
                     image.alt = '';
                     image.draggable = false;
                     image.style.transform = 'rotate(' + (node.rotation || 0) + 'deg)';
+                    image.style.width = Math.min(
+                        nodeDimensions.width * 0.72,
+                        nodeDimensions.height * 0.72
+                    ) + 'px';
+                    image.style.height = Math.min(
+                        nodeDimensions.width * 0.72,
+                        nodeDimensions.height * 0.72
+                    ) + 'px';
                     el.appendChild(image);
                 } else {
                     const icon = document.createElement('div');
                     icon.className = 'node-icon';
                     icon.style.color = node.color;
+                    icon.style.fontSize = Math.min(
+                        nodeDimensions.width * 0.72,
+                        nodeDimensions.height * 0.72
+                    ) + 'px';
                     icon.style.transform = 'rotate(' + (node.rotation || 0) + 'deg)';
                     icon.innerHTML = '<i class="fa-solid ' + node.icon + '"></i>';
                     el.appendChild(icon);
@@ -1831,12 +1945,31 @@
             return imagePaths[type] || '';
         }
 
-        function getNodeCenter(node) {
-            const width = node.width || (node.type === 'Door' ? 120 : NODE_WIDTH);
-            const height = node.height || (node.type === 'Door' ? 80 : NODE_HEIGHT);
+        function getNodeDimensions(node) {
+            if (node.type === 'Door') {
+                return {
+                    width: Number(node.width) > 0 ? Number(node.width) : 120,
+                    height: Number(node.height) > 0 ? Number(node.height) : 80
+                };
+            }
+            const scale = Number(node.scale);
+            if (Number.isFinite(scale) && scale > 0) {
+                return {
+                    width: NODE_WIDTH * scale,
+                    height: NODE_HEIGHT * scale
+                };
+            }
             return {
-                x: node.x + width / 2,
-                y: node.y + height / 2
+                width: Number(node.width) > 0 ? Number(node.width) : NODE_WIDTH,
+                height: Number(node.height) > 0 ? Number(node.height) : NODE_HEIGHT
+            };
+        }
+
+        function getNodeCenter(node) {
+            const dimensions = getNodeDimensions(node);
+            return {
+                x: node.x + dimensions.width / 2,
+                y: node.y + dimensions.height / 2
             };
         }
 
@@ -1853,11 +1986,21 @@
                     bottom: center.y + extent
                 };
             }
+            const dimensions = getNodeDimensions(node);
+            const radians = (node.rotation || 0) * Math.PI / 180;
+            const extentX = (
+                Math.abs(Math.cos(radians)) * dimensions.width +
+                Math.abs(Math.sin(radians)) * dimensions.height
+            ) / 2;
+            const extentY = (
+                Math.abs(Math.sin(radians)) * dimensions.width +
+                Math.abs(Math.cos(radians)) * dimensions.height
+            ) / 2;
             return {
-                left: center.x - NODE_WIDTH / 2,
-                top: center.y - NODE_HEIGHT / 2,
-                right: center.x + NODE_WIDTH / 2,
-                bottom: center.y + NODE_HEIGHT / 2
+                left: center.x - extentX,
+                top: center.y - extentY,
+                right: center.x + extentX,
+                bottom: center.y + extentY
             };
         }
 
@@ -1966,11 +2109,18 @@
             return isSwitch(target) && !isSwitch(source) ? target.id : source.id;
         }
 
-        function getConnectionPort(bounds, center, side, offset, gap) {
+        function getConnectionPort(bounds, center, side, offset, gap, node) {
             const boundsWidth = bounds.right - bounds.left;
             const boundsHeight = bounds.bottom - bounds.top;
-            const iconWidth = Math.min(NODE_ICON_SIZE, boundsWidth);
-            const iconHeight = Math.min(NODE_ICON_SIZE, boundsHeight);
+            const dimensions = node ? getNodeDimensions(node) : {
+                width: NODE_WIDTH,
+                height: NODE_HEIGHT
+            };
+            const iconScale = node && node.type !== 'Door'
+                ? Math.min(dimensions.width / NODE_WIDTH, dimensions.height / NODE_HEIGHT)
+                : 1;
+            const iconWidth = Math.min(NODE_ICON_SIZE * iconScale, boundsWidth);
+            const iconHeight = Math.min(NODE_ICON_SIZE * iconScale, boundsHeight);
             if (side === 'left') {
                 const edge = { x: bounds.left, y: center.y + offset };
                 return {
@@ -2153,14 +2303,16 @@
                 sourceCenter,
                 sourceSide,
                 sourceOffset,
-                gap
+                gap,
+                source
             );
             const targetPort = getConnectionPort(
                 targetBounds,
                 targetCenter,
                 targetSide,
                 targetOffset,
-                gap
+                gap,
+                target
             );
             const start = {
                 x: Math.round(sourcePort.point.x),
@@ -2425,7 +2577,8 @@
                 hubCenter,
                 hubSide,
                 group.hubLaneOffset || 0,
-                gap
+                gap,
+                hub
             );
             const end = {
                 x: Math.round(hubPort.point.x),
@@ -3275,7 +3428,14 @@
         function autoFitCanvasArea() {
             const floor = getCurrentFloor();
             const bounds = getDiagramExportBounds();
-            if (!floor || !bounds) return false;
+            if (!floor) {
+                showToast('ไม่พบหน้ากระดาษปัจจุบัน');
+                return false;
+            }
+            if (!bounds) {
+                showToast('ไม่มีวัตถุในผังให้จัดพื้นที่');
+                return false;
+            }
 
             if (historyTimer) clearTimeout(historyTimer);
             historyTimer = null;
@@ -3299,7 +3459,10 @@
 
             if (offsetX === 0 && offsetY === 0 &&
                 canvasWidth === getCurrentCanvasWidth() &&
-                canvasHeight === getCurrentCanvasHeight()) return false;
+                canvasHeight === getCurrentCanvasHeight()) {
+                showToast('ผังจัดพอดีกับพื้นที่แล้ว');
+                return false;
+            }
 
             nodes.forEach(node => {
                 node.x += offsetX;
@@ -3348,6 +3511,7 @@
             if (historyTimer) clearTimeout(historyTimer);
             historyTimer = null;
             commitHistorySnapshot();
+            showToast('จัดพื้นที่ให้พอดีกับผังแล้ว');
             return true;
         }
 
@@ -5515,10 +5679,22 @@
             const item = node && typeof node === 'object' ? node : {};
             if (item.type === 'Door') return item;
 
-            const oldWidth = Number(item.width) > 0 ? Number(item.width) : 120;
-            const oldHeight = Number(item.height) > 0 ? Number(item.height) : 80;
+            const savedScale = Number(item.scale);
             const oldX = Number.isFinite(Number(item.x)) ? Number(item.x) : 0;
             const oldY = Number.isFinite(Number(item.y)) ? Number(item.y) : 0;
+            if (Number.isFinite(savedScale) && savedScale > 0) {
+                const scale = Math.min(4, Math.max(0.5, savedScale));
+                return Object.assign({}, item, {
+                    x: Math.max(0, oldX),
+                    y: Math.max(0, oldY),
+                    scale: scale,
+                    width: NODE_WIDTH * scale,
+                    height: NODE_HEIGHT * scale
+                });
+            }
+
+            const oldWidth = Number(item.width) > 0 ? Number(item.width) : 120;
+            const oldHeight = Number(item.height) > 0 ? Number(item.height) : 80;
             const oldVisualWidth = oldWidth === NODE_WIDTH || oldWidth === PREVIOUS_NODE_WIDTH
                 ? oldWidth
                 : LEGACY_NODE_WIDTH;
@@ -5530,6 +5706,7 @@
                 y: Math.max(0, Math.round(
                     (oldY + (oldHeight - oldVisualHeight) / 2) / GRID_SIZE
                 ) * GRID_SIZE),
+                scale: 1,
                 width: NODE_WIDTH,
                 height: NODE_HEIGHT
             });
@@ -6165,7 +6342,45 @@
             document.getElementById('asset-model').value = asset.model || '';
             document.getElementById('asset-location').value = asset.location || '';
             document.getElementById('asset-note').value = asset.note || '';
+            const scaleControls = document.getElementById('node-scale-controls');
+            scaleControls.hidden = node.type === 'Door';
+            const scale = Number(node.scale) > 0
+                ? Number(node.scale)
+                : 1;
+            document.getElementById('node-scale-input').value = String(scale);
+            updateNodeScaleValue(scale);
             document.getElementById('asset-modal').style.display = 'flex';
+        }
+
+        function updateNodeScaleValue(scale) {
+            const percentage = Math.round(scale * 100);
+            const size = (NODE_WIDTH * scale).toFixed(2).replace(/\.?0+$/, '');
+            document.getElementById('node-scale-value').textContent =
+                percentage + '% (' + size + ' × ' + size + ' px)';
+        }
+
+        function setSelectedNodeScale(value) {
+            const id = document.getElementById('edit-node-id').value;
+            const node = nodes.find(item => item.id === id);
+            if (!node || node.type === 'Door') return;
+
+            const numericScale = Number(value);
+            if (!Number.isFinite(numericScale)) {
+                throw new Error('ขนาดอุปกรณ์ไม่ถูกต้อง');
+            }
+            const scale = Math.round(
+                Math.min(4, Math.max(0.5, numericScale)) * 4
+            ) / 4;
+            const center = getNodeCenter(node);
+            node.scale = scale;
+            node.width = NODE_WIDTH * scale;
+            node.height = NODE_HEIGHT * scale;
+            node.x = Math.max(0, center.x - node.width / 2);
+            node.y = Math.max(0, center.y - node.height / 2);
+            document.getElementById('node-scale-input').value = String(scale);
+            updateNodeScaleValue(scale);
+            renderAll();
+            scheduleHistorySnapshot();
         }
 
         function openConnectionModal(connection) {
@@ -6266,6 +6481,7 @@
                 node.asset.model = document.getElementById('asset-model').value;
                 node.asset.location = document.getElementById('asset-location').value;
                 node.asset.note = document.getElementById('asset-note').value;
+                scheduleHistorySnapshot();
             }
             closeModal();
             renderAll();
@@ -6516,6 +6732,26 @@
         }
 
         document.addEventListener('keydown', event => {
+            if (event.key === 'F1') {
+                event.preventDefault();
+                openHelpModal('instructions');
+                return;
+            }
+            if (event.key === 'F2') {
+                event.preventDefault();
+                openHelpModal('cable-legend');
+                return;
+            }
+            if (event.key === 'Escape' &&
+                document.getElementById('help-modal').style.display === 'flex') {
+                closeHelpModal();
+                return;
+            }
+            if (event.key === 'Escape' &&
+                document.getElementById('export-dropdown').open) {
+                closeExportMenu();
+                return;
+            }
             const isEditable = event.target instanceof HTMLElement &&
                 (event.target.isContentEditable ||
                     ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName));
