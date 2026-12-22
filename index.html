@@ -492,6 +492,8 @@
         let selectedTrunkHubId = null;
         let offsetX = 0, offsetY = 0;
         let zoomLevel = 1;
+        const isGitHubPages = location.hostname.endsWith('.github.io');
+        const DIAGRAM_STORAGE_KEY = 'netasset-diagram-data-v1';
         const CANVAS_WIDTH = 2000;
         const CANVAS_HEIGHT = 1400;
         const GRID_SIZE = 25;
@@ -5766,6 +5768,36 @@
                 event.target.value = '';
                 return;
             }
+            if (isGitHubPages) {
+                if (file.size > 1.5 * 1024 * 1024) {
+                    alert('บน GitHub Pages ไฟล์รูปแปลนต้องมีขนาดไม่เกิน 1.5 MB');
+                    event.target.value = '';
+                    return;
+                }
+                const floor = getCurrentFloor();
+                if (!floor) {
+                    alert('ไม่พบชั้นปัจจุบัน');
+                    event.target.value = '';
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = () => {
+                    if (typeof reader.result !== 'string') {
+                        alert('ไม่สามารถอ่านไฟล์รูปแปลนได้');
+                        return;
+                    }
+                    floor.underlay.url = '';
+                    floor.underlay.dataUrl = reader.result;
+                    floor.underlay.name = file.name;
+                    renderUnderlay();
+                    saveCurrentFloor();
+                    markDiagramChanged();
+                };
+                reader.onerror = () => alert('ไม่สามารถอ่านไฟล์รูปแปลนได้');
+                reader.readAsDataURL(file);
+                event.target.value = '';
+                return;
+            }
             const formData = new FormData();
             formData.append('underlay', file);
             fetch('api.php?action=upload_underlay', {
@@ -6563,11 +6595,26 @@
             canvasArea.classList.remove('space-pan-ready', 'panning');
         });
 
-        // เชื่อมต่อ PHP Backend (Save & Load)
+        // ใช้ localStorage บน GitHub Pages และ PHP API บนโฮสต์ที่รองรับ PHP
         function saveDiagram() {
             const data = getDiagramSaveData();
             const serializedData = JSON.stringify(data);
             const saveRevision = unsavedChangeRevision;
+            if (isGitHubPages) {
+                try {
+                    localStorage.setItem(DIAGRAM_STORAGE_KEY, serializedData);
+                    savedDiagramSnapshot = serializedData;
+                    if (unsavedChangeRevision === saveRevision) {
+                        hasUnsavedChanges = false;
+                    } else {
+                        refreshUnsavedChanges();
+                    }
+                    alert('บันทึกแผนผังไว้ในเบราว์เซอร์นี้แล้ว');
+                } catch (error) {
+                    alert('เกิดข้อผิดพลาดในการบันทึกข้อมูลในเบราว์เซอร์: ' + error.message);
+                }
+                return;
+            }
             fetch('api.php?action=save', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -6589,9 +6636,20 @@
         }
 
         function loadDiagram() {
-            fetch('api.php?action=load')
-            .then(res => res.json())
-            .then(data => {
+            const loadData = isGitHubPages
+                ? Promise.resolve().then(() => {
+                    const savedData = localStorage.getItem(DIAGRAM_STORAGE_KEY);
+                    if (savedData) return JSON.parse(savedData);
+                    return fetch('diagram_data.json').then(response => {
+                        if (!response.ok) {
+                            throw new Error('ไม่สามารถโหลดข้อมูลตั้งต้นได้');
+                        }
+                        return response.json();
+                    });
+                })
+                : fetch('api.php?action=load').then(response => response.json());
+
+            loadData.then(data => {
                 if (!data) {
                     savedDiagramSnapshot = getDiagramSaveSnapshot();
                     hasUnsavedChanges = false;
@@ -6618,8 +6676,7 @@
                 loadFloor(initialFloor);
                 savedDiagramSnapshot = getDiagramSaveSnapshot();
                 hasUnsavedChanges = false;
-            })
-            .catch(error => {
+            }).catch(error => {
                 console.error('ไม่สามารถโหลดข้อมูลแผนผังได้', error);
                 alert('ไม่สามารถโหลดข้อมูลแผนผังได้: ' + error.message);
             });
